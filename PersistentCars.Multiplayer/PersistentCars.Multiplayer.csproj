@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<!--
+		Zusatz-DLL: alles, was Typen aus MultiplayerAPI braucht. Die Haupt-DLL laedt sie nur, wenn der
+		Multiplayer-Mod aktiv ist. MultiplayerAPI.dll wird NICHT mitgeliefert (bringt der Multiplayer-Mod mit).
+	-->
+	<PropertyGroup>
+		<TargetFramework>net48</TargetFramework>
+		<LangVersion>latest</LangVersion>
+		<AssemblyName>PersistentCars.Multiplayer</AssemblyName>
+		<RootNamespace>PersistentCars.Multiplayer</RootNamespace>
+		<Nullable>disable</Nullable>
+
+		<MpApiDll Condition="'$(MpApiDll)' == ''">$(DvDir)\Mods\Multiplayer\MultiplayerAPI.dll</MpApiDll>
+		<MpApiDll Condition="!Exists('$(MpApiDll)') And Exists('$(DvDir)\Mods.inactive\Multiplayer\MultiplayerAPI.dll')">$(DvDir)\Mods.inactive\Multiplayer\MultiplayerAPI.dll</MpApiDll>
+		<CopyToGame Condition="'$(CopyToGame)' == ''">true</CopyToGame>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\PersistentCars\PersistentCars.csproj">
+			<Private>false</Private>
+		</ProjectReference>
+		<Reference Include="MultiplayerAPI"><HintPath>$(MpApiDll)</HintPath><Private>false</Private></Reference>
+		<Reference Include="Assembly-CSharp"><HintPath>$(DvManaged)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+		<Reference Include="UnityEngine.CoreModule"><HintPath>$(DvManaged)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+		<PackageReference Include="UnityModManager" Version="0.32.4" />
+	</ItemGroup>
+
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+		<Copy SourceFiles="$(TargetPath)" DestinationFolder="../build/" />
+		<Copy Condition="'$(CopyToGame)' == 'true' And Exists('$(DvDir)\Mods')" SourceFiles="$(TargetPath)" DestinationFolder="$(DvDir)\Mods\PersistentCars\" />
+
+		<!-- alte DLL (bis 1.02.07 hiess sie PersistentCars.MP.dll) aus build\ und dem Spielordner entfernen -->
+		<Delete Files="../build/PersistentCars.MP.dll;$(DvDir)\Mods\PersistentCars\PersistentCars.MP.dll" />
+	</Target>
+</Project>
