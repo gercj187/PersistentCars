@@ -1,6 +1,6 @@
 {
 	"Id": "PersistentCars",
-	"Version": "1.02.02",
+	"Version": "1.03.00",
 	"DisplayName": "PersistentCars",
 	"Author": "CJ187",
 	"EntryMethod": "PersistentCars.Main.Load",

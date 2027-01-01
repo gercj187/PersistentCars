@@ -2,6 +2,12 @@
 	"Releases": [
 		{
 			"Id": "PersistentCars",
+			"Version": "1.03.00",
+			"DownloadUrl": "https://github.com/gercj187/PersistentCars/releases/download/PersistentCars/PersistentCars_v1.03.00.zip",
+			"changelog": "Fixed broken saving, New chances setting, fixed track space check for ALL destinations"
+		},
+		{
+			"Id": "PersistentCars",
 			"Version": "1.02.02",
 			"DownloadUrl": "https://github.com/gercj187/PersistentCars/releases/download/PersistentCars/PersistentCars_v1.02.02.zip"
 		}
